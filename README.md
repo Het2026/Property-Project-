@@ -4,7 +4,10 @@ A 3D property explorer set in an invented smart city, built with [Three.js](http
 
 ## Features
 
-- **16 properties**: apartment towers, villas, a bungalow, row houses, a farmhouse and offices, each with illustrative prices, facilities and specifications
+- **52 properties in 9 areas**: towers, villas, bungalows, row houses, farmhouses, lofts, serviced suites and offices, each with illustrative prices, facilities and specifications
+- **Area strip**: scroll sideways through districts, fly to one and see its facilities
+- **Search, filters and compare**: search, budget, status and sort; save favourites; compare up to three homes side by side; shareable `#property-name` links
+- **Walkthroughs**: a guided tour of every property, plus first-person walking (WASD or arrows) and a 360° city spin
 - **Floor selector**: scroll to raise the tower, pick any floor and step into a furnished interior
 - **Living city**: traffic with working signals, zebra crossings, parks with children playing and people walking
 - **Transit**: metro, rail and buses that stop for passengers to board and get off
@@ -26,6 +29,9 @@ To publish it with GitHub Pages, go to **Settings → Pages**, choose **Deploy f
 | Rotate a city or airport view | Drag |
 | Jump to a viewpoint | Buttons at the top |
 | Switch between city and airport | **Airport** / **City views** |
+| Free city view | **Explore city**; drag to move or rotate, scroll to zoom |
+| Walk inside a home | **Walk in person**; WASD or arrows, drag to look |
+| Find, save and compare homes | **All properties** panel |
 
 ## Note
 
