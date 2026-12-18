@@ -7,6 +7,10 @@ A 3D property explorer set in an invented smart city, built with [Three.js](http
 - **52 properties in 9 areas**: towers, villas, bungalows, row houses, farmhouses, lofts, serviced suites and offices, each with illustrative prices, facilities and specifications
 - **Area strip**: scroll sideways through districts, fly to one and see its facilities
 - **Search, filters and compare**: search, budget, status and sort; save favourites; compare up to three homes side by side; shareable `#property-name` links
+- **AI city guide**: ask in plain words for homes by size, budget, area or style (uses Claude when the page can reach it, plain word search otherwise), plus an EMI affordability helper
+- **Sky and layers**: time-of-day slider, clear, cloudy, rain and fog, and noise and air-quality map layers
+- **Neighbourhood facts**: Vastu badge, noise and air estimates, commute times and a view from any floor's window
+- **Four-lane roads**, double-track metro and rail with platforms on both sides, train doors, and people entering and leaving every building
 - **Walkthroughs**: a guided tour of every property, plus first-person walking (WASD or arrows) and a 360° city spin
 - **Floor selector**: scroll to raise the tower, pick any floor and step into a furnished interior
 - **Living city**: traffic with working signals, zebra crossings, parks with children playing and people walking
@@ -32,6 +36,8 @@ To publish it with GitHub Pages, go to **Settings → Pages**, choose **Deploy f
 | Free city view | **Explore city**; drag to move or rotate, scroll to zoom |
 | Walk inside a home | **Walk in person**; WASD or arrows, drag to look |
 | Find, save and compare homes | **All properties** panel |
+| Ask the city guide | **✦ Guide** |
+| Change time, weather or map layer | **☀ Sky** |
 
 ## Note
 
