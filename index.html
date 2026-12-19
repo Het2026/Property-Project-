@@ -468,7 +468,7 @@ function road(x1,z1,x2,z2,w=4){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),g=n
   const lift=Math.abs(dx)>Math.abs(dz)?.006:0,geo=new THREE.PlaneGeometry(len,w),uv=geo.attributes.uv;
   for(let i=0;i<uv.count;i++){const u=uv.getX(i),v=uv.getY(i);uv.setXY(i,v,u*len/4)}geo.rotateX(-Math.PI/2);
   const o=new THREE.Mesh(geo,roadMat);o.position.y=.045+lift;o.receiveShadow=true;g.add(o);for(const s of[-1,1])box(g,len,.1,.7,pave,0,0,s*(w/2+.35),false)}
-for(const z of RZ_)road(-640,z,z>-200&&z<315?352:640,z,widthZ(z));for(const x of RX)road(x,-640,x,640,widthX(x));
+for(const z of RZ_)road(-640,z,z>-200&&z<500?352:640,z,widthZ(z));for(const x of RX)road(x,-640,x,640,widthX(x));road(-640,-640,-640,640,8);road(-640,-640,640,-640,8);road(-640,640,640,640,8);road(640,-640,640,-230,8);road(640,490,640,640,8);
 
 /* society plot */
 box(stat,39,.08,35,lawn,0,0,-.5,false);
@@ -783,7 +783,7 @@ PROPS.forEach((q,i)=>{if(!q.district)q.district=i<7?'centre':i<11?'enclaves':'ae
 /* keep every plot clear of the wider four-lane roads */
 PROPS.forEach((q,i)=>{if(!i)return;for(let k=0;k<2;k++){
   for(const r of RX){const e=widthX(r)/2+.8+15.4,dd=q.x-r;if(Math.abs(dd)<e)q.x=r+Math.sign(dd||1)*(e+.1)}
-  for(const r of RZ_){if(!(q.x>-640&&q.x<(r>-200&&r<315?352:640)))continue;const e=widthZ(r)/2+.8+15.4,dd=q.z-r;if(Math.abs(dd)<e)q.z=r+Math.sign(dd||1)*(e+.1)}}});
+  for(const r of RZ_){if(!(q.x>-640&&q.x<(r>-200&&r<500?352:640)))continue;const e=widthZ(r)/2+.8+15.4,dd=q.z-r;if(Math.abs(dd)<e)q.z=r+Math.sign(dd||1)*(e+.1)}}});
 DIST.forEach(d=>{const m=PROPS.filter(q=>q.district===d.id);d.n=m.length;d.x=m.reduce((a,q)=>a+q.x,0)/m.length;d.z=m.reduce((a,q)=>a+q.z,0)/m.length;
   d.span=Math.max(...m.map(q=>Math.hypot(q.x-d.x,q.z-d.z)));});
 let act=0;
@@ -969,8 +969,8 @@ const techMats=[['#1d3550','#4fb6d8','#8ff0ff'],['#25304a','#7f8fd0','#ffd08a'],
     l.forEach(([x,z,w,d],i)=>{dummy.position.set(x,0,z);dummy.scale.set(w,1,d);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix)});im.frustumCulled=false;city.add(im)});
   inst(city,neon,edges).frustumCulled=false}
 /* river and bridges */
-box(city,1400,.06,24,tm('#2f6f96',.08,.6),0,0,-205,false);
-for(const x of RX.filter(v=>Math.abs(v)<260)){{const bw=widthX(x)+1.6;box(city,bw,.3,30,concrete,x,.5,-205);for(const s of[-1,1])box(city,.2,.5,30,neon,x+s*(bw/2-.1),.9,-205,false);for(const z of[-212,-198]){box(city,.6,9,.6,white,x-bw/2-.2,4.5,z);box(city,.6,9,.6,white,x+bw/2+.2,4.5,z);box(city,bw+1.2,.5,.6,white,x,9,z)}}}
+box(city,1060,.06,24,tm('#2f6f96',.08,.6),-170,0,-205,false);cyl(city,30,30,.06,tm('#2f6f96',.08,.6),-700,.03,-205,40);cyl(city,18,18,.06,tm('#2f6f96',.08,.6),360,.03,-205,40);
+for(const x of[...RX,-640]){{const bw=widthX(x)+1.6;box(city,bw,.3,30,concrete,x,.5,-205);for(const s of[-1,1])box(city,.2,.5,30,neon,x+s*(bw/2-.1),.9,-205,false);for(const z of[-212,-198]){box(city,.6,9,.6,white,x-bw/2-.2,4.5,z);box(city,.6,9,.6,white,x+bw/2+.2,4.5,z);box(city,bw+1.2,.5,.6,white,x,9,z)}}}
 /* sky needle landmark */
 {const x=-70,z=-250;cyl(city,1.4,4,86,white,x,43,z,16);cyl(city,11,6,4,techMats[0],x,72,z,32);cyl(city,11.4,11.4,.7,neon,x,74.4,z,32);cyl(city,.2,1,22,mullM,x,97,z,8);ball(city,1,neon,x,108,z)}
 /* holographic billboards */
@@ -1680,7 +1680,7 @@ function itCampus(cx,cz,name,wall){
   const dm=new THREE.Mesh(new THREE.SphereGeometry(14,24,12,0,6.3,0,1.57),hbGlass);dm.scale.y=.7;dm.position.set(cx,.1,cz);lstat.add(dm);
   bb(66,.12,3,pave,cx,.12,cz);bb(3,.12,36,pave,cx,.12,cz);
   sign(lstat,name,36,3.2,cx,13,cz+42.3,0,'#14203a','#ffffff');sign(lstat,name,30,2.8,cx,6,cz-42.3,Math.PI,'#14203a','#ffffff');label(tcase(name),cx,56,cz);
-  plazaTrees(cx,cz,52,40,10);for(let k=0;k<8;k++)tree(lstat,cx-28+k*8,cz+(k%2?9:-9),.9,k%3===0);stroll(cx-30,cz+1.5,cx+30,cz+1.5,4);stroll(cx-48,cz+44.5,cx+48,cz+44.5,2)}
+  plazaTrees(cx,cz,52,40,10);for(let k=0;k<8;k++)tree(lstat,cx-28+k*8,cz+(k%2?9:-9),.9,k%3===0);stroll(cx-30,cz+17,cx+30,cz+17,4);stroll(cx-48,cz+44.5,cx+48,cz+44.5,2)}
 function itDC(cx,cz,name){
   bb(114,.1,88,tm('#b8bdc4',.9),cx,.05,cz);const m=tm('#aeb6bf',.6,.4);
   for(const z of[-28,0,28]){bb(96,13,20,m,cx-6,6.5,cz+z);bb(96.4,.8,20.4,darkm,cx-6,13.2,cz+z);for(let k=0;k<8;k++)cyl(lstat,2.4,2.4,1,steel,cx-46+k*12,14,cz+z,16)}
@@ -1690,7 +1690,7 @@ function itMall(cx,cz){
   bb(114,.1,88,pave,cx,.05,cz);mall(cx,cz+8,64,34,'HUB PLAZA MALL','#2a6f8f');
   for(const q of[-1,1]){bb(16,58,16,hbGlass3,cx+q*44,29,cz-26);bb(16.6,.6,16.6,white,cx+q*44,58,cz-26);sign(lstat,'HOTEL',12,2.4,cx+q*44,50,cz-17.6,0,'#14203a','#ffd08a')}
   for(let z=0;z<3;z++)for(let x=0;x<14;x++){if((x+z)%3===0)continue;const c=carProto((x+z*2)%7).clone();c.position.set(cx-44+x*6.4,.1,cz+38-z*3.4);lstat.add(c)}
-  label('Hotels',cx+44,62,cz-26);stroll(cx-40,cz-10,cx+40,cz-10,5)}
+  label('Hotels',cx+44,62,cz-26);stroll(cx-40,cz-15,cx+40,cz-15,5)}
 function itExpo(cx,cz){
   bb(114,.1,88,pave,cx,.05,cz);hangar(cx-10,cz-18,22,90,'NAVA EXPO CENTRE');
   cyl(lstat,19,21,11,hbWall,cx+26,5.5,cz+21,36);cyl(lstat,16,19,1,steel,cx+26,11.4,cz+21,36);sign(lstat,'HUB ARENA',24,2.8,cx+26,8,cz+41.5,0,'#14203a','#ffd08a');
@@ -1702,7 +1702,7 @@ function itPark(cx,cz){
   for(let k=0;k<30;k++){const a=k/30*6.283;tree(lstat,cx+Math.cos(a)*38,cz+Math.sin(a)*38*.92,1.1+(k%3)*.1,k%4===0)}
   for(let k=0;k<14;k++){const a=k/14*6.283;tree(lstat,cx+Math.cos(a)*45,cz+Math.sin(a)*38*1.05,1,k%3===0)}
   cyl(lstat,3,3,.5,white,cx,.4,cz,20);cyl(lstat,.2,.2,6,steel,cx,3,cz,6);ball(lstat,.8,neon,cx,6.3,cz);label('Hub Central Park',cx,10,cz);
-  stroll(cx-30,cz,cx+30,cz+8,5);stroll(cx-8,cz-34,cx+8,cz+34,4)}
+  stroll(cx-38,cz-37,cx+38,cz-37,4);stroll(cx-38,cz+37,cx+38,cz+37,4)}
 function itLife(cx,cz){
   bb(114,.1,88,pave,cx,.05,cz);bb(46,26,24,hbWall,cx-30,13,cz-14);for(let k=0;k<5;k++)bb(46.4,1.4,24.4,hbGlass,cx-30,4+k*5,cz-14);bb(10,.8,3,hbRed,cx-30,28,cz-1.5);bb(3,.8,10,hbRed,cx-30,28,cz-1.5);
   sign(lstat,'HUB MULTISPECIALITY HOSPITAL',34,2.6,cx-30,22,cz-1.5,0,'#ffffff','#b23a2e');label('Hospital',cx-30,32,cz-14);
@@ -1724,20 +1724,20 @@ for(const[cx,cz,k,nm,a,b,c]of HB){const gl=c?tm(c,.08,.88):hbGlass;
   if(k==='mall')itMall(cx,cz);else if(k==='campus')itCampus(cx,cz,nm,a);else if(k==='tower')itTower(cx,cz,nm,a,gl,b);else if(k==='dc')itDC(cx,cz,nm);
   else if(k==='expo')itExpo(cx,cz);else if(k==='park')itPark(cx,cz);else if(k==='life')itLife(cx,cz);else if(k==='metro')itMetro(cx,cz)}
 for(const[cx,cz]of RESB)itRes(cx,cz);
-/* traffic on the wide roads */
-{const car=(i)=>i%6===5?busProto(['#c23b2e','#1f7a4d','#2563a8'][i%3]).clone():carProto((i*3)%7).clone();let n=0;
-  for(const o of[3.2,6.6]){const lp=path([[-650,o],[-1334,o],[-1334,-o],[-650,-o],[-650,o]],4);for(let i=0;i<13;i++)mover(car(n++),lp,6,i/13)}
-  for(const x of ITX){const lp=path([[x+4,-338],[x+4,338],[x-4,338],[x-4,-338],[x+4,-338]],4);for(let i=0;i<8;i++)mover(car(n++),lp,5.4,i/8+(x%3)*.04)}
-  for(const z of[-330,-220,-110,110,220,330]){const lp=path([[-765,z+2.2],[-1334,z+2.2],[-1334,z-2.2],[-765,z-2.2],[-765,z+2.2]],3);for(let i=0;i<5;i++)mover(car(n++),lp,4.8,i/5+(z%7)*.01)}}
+const trk=(pts,r)=>path(pts.map(([x,z])=>[x,.05,z]),r);
+/* traffic: every block has its own loop, so cars never cross each other */
+{let n=0;const car=i=>i%6===5?busProto(['#c23b2e','#1f7a4d','#2563a8'][i%3]).clone():carProto((i*3)%7).clone();
+  for(const cx of[-830,-970,-1110,-1250])for(const cz of[-275,-165,-55,55,165,275]){const xl=cx-70+3.6,xr=cx+70-3.6,zl=cz-55+3.4,zh=cz+55-3.4,lp=trk([[xl,zl],[xr,zl],[xr,zh],[xl,zh],[xl,zl]],5);
+    for(let i=0;i<4;i++)mover(car(n++),lp,5.2+(n%3)*.4,i/4)}}
 /* the five new districts */
 for(const Z of ZONES){const{cx,cz,cols,rows}=Z,W=cols*90,H=rows*90,x0=cx-W/2,z0=cz-H/2;
-  bb(W+40,.07,H+40,tm('#72855a',1),cx,.03,cz);
+  bb(W+40,.02,H+40,tm('#72855a',1),cx,.005,cz);
   for(let i=0;i<=cols;i++)zroad(x0+i*90,z0-20,x0+i*90,z0+H+20,7,0);for(let j=0;j<=rows;j++)zroad(x0-20,z0+j*90,x0+W+20,z0+j*90,7,0);
-  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const ccx=x0+45+i*90,ccz=z0+45+j*90;bb(78,.08,78,hbLawn,ccx,.06,ccz);
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const ccx=x0+45+i*90,ccz=z0+45+j*90;bb(78,.04,78,hbLawn,ccx,.04,ccz);
     for(const dz of[-31,31])for(const dx of[-26,0,26]){const w=6+rnd()*3,d=6+rnd()*3;block(lstat,w,4+rnd()*rnd()*14,d,Math.floor(rnd()*6),ccx+dx+rnd()*3-1.5,ccz+dz)}
     for(const[dx,dz]of[[-34,-14],[34,14],[-34,16],[34,-16]])tree(lstat,ccx+dx,ccz+dz,1.1,(i+j)%2===0)}
   if(Z.lake!==undefined){cyl(lstat,Z.lake?70:46,Z.lake?70:46,.3,hbWater,cx,.1,cz-H/2-90,48);for(let k=0;k<20;k++){const a=k/20*6.283;tree(lstat,cx+Math.cos(a)*(Z.lake?80:56),cz-H/2-90+Math.sin(a)*(Z.lake?80:56),1.2,k%3===0)}}
-  const lp=path([[x0+2,z0+2],[x0+W-2,z0+2],[x0+W-2,z0+H-2],[x0+2,z0+H-2],[x0+2,z0+2]],5);for(let i=0;i<8;i++)mover(carProto((i*2)%7).clone(),lp,5,i/8)}
+  const lp=trk([[x0+2,z0+2],[x0+W-2,z0+2],[x0+W-2,z0+H-2],[x0+2,z0+H-2],[x0+2,z0+2]],5);for(let i=0;i<8;i++)mover(carProto((i*2)%7).clone(),lp,5,i/8)}
 bake(lstat);bake(extra);
 
 /* ---------- realistic people: jointed and instanced ---------- */
@@ -2693,7 +2693,7 @@ play.push(t=>{const dt=wl===null?0:Math.min(.1,t-wl);wl=t;
 function envAt(x,z){
   let road=0,rail=0;
   for(const q of RX)road+=Math.exp(-Math.abs(x-q)/9)*widthX(q)/7;
-  for(const q of RZ_)if(x<(q>-200&&q<315?352:640))road+=Math.exp(-Math.abs(z-q)/9)*widthZ(q)/7;
+  for(const q of RZ_)if(x<(q>-200&&q<500?352:640))road+=Math.exp(-Math.abs(z-q)/9)*widthZ(q)/7;
   for(const q of[32,-128,180])rail+=.6*Math.exp(-Math.abs(z-q)/10)*(Math.abs(x)<320?1:.4);
   rail+=Math.exp(-Math.abs(z+36)/12)*(Math.abs(x)<300?1:.2);
   for(const q of[147,-147,-212,495])rail+=.6*Math.exp(-Math.abs(x-q)/10);
