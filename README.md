@@ -4,7 +4,7 @@ A 3D property explorer set in an invented smart city, built with [Three.js](http
 
 ## Features
 
-- **96 properties in 15 areas, including an IT company park (Nava Tech Hub), a 3-terminal 3-runway airport with an ATC tower, and Indian-style 12-coach trains
+- **96 properties in 15 areas, including an IT company park (Nava Tech Hub), a 3-terminal 3-runway airport with an ATC tower, and Indian-style 12-coach trains**
 - **Area strip**: scroll sideways through districts, fly to one and see its facilities
 - **Search, filters and compare**: search, budget, status and sort; save favourites; compare up to three homes side by side; shareable `#property-name` links
 - **AI city guide**: ask in plain words for homes by size, budget, area or style (uses Claude when the page can reach it, plain word search otherwise), plus an EMI affordability helper
